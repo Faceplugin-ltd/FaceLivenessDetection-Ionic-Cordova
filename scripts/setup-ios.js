@@ -12,12 +12,9 @@ const path = require('path');
 const root = path.resolve(__dirname, '..');
 const frameworks = path.join(root, 'FacePlugin', 'src', 'ios', 'Frameworks');
 
-/** Device frameworks Cordova links by name (FacePPlugin, not FacePlugin.xcframework). */
+/** Cordova embeds facerecognitionsdk.xcframework. */
 const ENGINE = [
-  'facerecognitionsdk.framework',
-  'FacePluginSDK.framework',
-  'FacePPlugin.framework',
-  'FaceDetect.framework',
+  'facerecognitionsdk.xcframework',
 ];
 
 function run(cmd) {

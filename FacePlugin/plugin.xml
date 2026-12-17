@@ -158,11 +158,7 @@
     <source-file src="src/ios/Passive/FaceLivenessOverlayView.swift" />
     <source-file src="src/ios/Passive/LivenessCameraViewController.swift" />
 
-    <!-- Device slices by framework name. FacePlugin.xcframework's ios-arm64 slice is FacePPlugin. -->
-    <framework src="src/ios/Frameworks/facerecognitionsdk.framework" custom="true" embed="true" link="true" />
-    <framework src="src/ios/Frameworks/FacePluginSDK.framework" custom="true" embed="true" link="true" />
-    <framework src="src/ios/Frameworks/FacePPlugin.framework" custom="true" embed="true" link="true" />
-    <framework src="src/ios/Frameworks/FaceDetect.framework" custom="true" embed="true" link="true" />
+    <framework src="src/ios/Frameworks/facerecognitionsdk.xcframework" embed="true" />
 
     <framework src="UIKit.framework" />
     <framework src="AVFoundation.framework" />

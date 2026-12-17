@@ -18,18 +18,14 @@ const PLUGIN_ID = 'face-liveness-cordova';
 const TAG = `[${PLUGIN_ID}]`;
 
 /**
- * Device frameworks Cordova links by name. FacePPlugin is the ios-arm64 slice
- * inside FacePlugin.xcframework — link that name or ld looks for FacePlugin.
+ * Cordova embeds facerecognitionsdk.xcframework.
  */
 const ENGINE = [
-  'facerecognitionsdk.framework',
-  'FacePluginSDK.framework',
-  'FacePPlugin.framework',
-  'FaceDetect.framework',
+  'facerecognitionsdk.xcframework',
 ];
 
 /** Framework names that end up inside the built .app and have to be re-signed. */
-const EMBEDDED = ['facerecognitionsdk', 'FacePluginSDK', 'FacePPlugin', 'FaceDetect'];
+const EMBEDDED = ['facerecognitionsdk'];
 
 /**
  * Fails the build with a named list when an engine framework is absent, so a missing engine is
@@ -44,9 +40,9 @@ function requireEngine(projectRoot) {
       TAG + ' missing engine framework(s) in FacePlugin/src/ios/Frameworks:',
       ...missing.map((name) => '  ' + name),
       '',
-      'They are the same binaries the native iOS app embeds. Get them from the',
+      'The engine is facerecognitionsdk.xcframework. Get it from the',
       'Face-LivenessDetection-iOS release (or that repository\'s checkout),',
-      'copy FacePPlugin / FacePluginSDK / FaceDetect device slices into',
+      'copy the device framework into',
       'FacePlugin/src/ios/Frameworks/, then build again.',
     ].join('\n')
   );
@@ -144,7 +140,7 @@ sign_one() {
   /usr/bin/codesign --force --sign "\$ID" --timestamp=none "\$fw"
 }
 signed=0
-for name in facerecognitionsdk FacePluginSDK FacePPlugin FaceDetect; do
+for name in facerecognitionsdk; do
   fw="\$DEST/\$name.framework"
   if [ -d "\$fw" ]; then
     sign_one "\$fw"

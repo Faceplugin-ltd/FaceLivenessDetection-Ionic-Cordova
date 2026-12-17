@@ -135,23 +135,18 @@ or let `python run_android.py` download it from Releases. `hooks/android_prepare
 `platforms/android/app/src/main/libs/`, where `aarintegration.gradle` picks it up through a
 `flatDir` repository, and fails with a named message if it is absent.
 
-**iOS** — four **device** `.framework` slices, from the
+**iOS** — the device engine, from the
 [FaceRecognition-LivenessDetection-iOS release](https://github.com/Faceplugin-ltd/FaceRecognition-LivenessDetection-iOS/releases/tag/latest):
 
 ```text
-FacePlugin/src/ios/Frameworks/facerecognitionsdk.framework
-FacePlugin/src/ios/Frameworks/FacePluginSDK.framework
-FacePlugin/src/ios/Frameworks/FacePPlugin.framework
-FacePlugin/src/ios/Frameworks/FaceDetect.framework
+FacePlugin/src/ios/Frameworks/facerecognitionsdk.xcframework
 ```
 
-Cordova links these by name, so they are the `ios-arm64` slices, not the xcframeworks. The third
-name really is **`FacePPlugin`**, with two Ps: it is the slice inside `FacePlugin.xcframework`, and
-linking it under any other name leaves `ld` looking for a `FacePlugin` that does not exist.
+Copy `facerecognitionsdk.xcframework` into that folder.
 
-`hooks/ios_prepare.js` fails with a named list if any is missing, so a missing engine is reported
-before the build rather than as a link error. It also re-signs the frameworks inside the built
-`.app`, which vendor frameworks need before a device will accept them.
+`hooks/ios_prepare.js` fails if it is missing, so a missing engine is reported
+before the build rather than as a link error. It also re-signs the framework inside the built
+`.app`.
 
 ## Run the demo
 
